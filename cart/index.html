@@ -23,7 +23,7 @@ Press <kbd class="rounded bg-gray-100 px-2 py-1 font-mono dark:bg-gray-800">Esc<
 <div class="mt-6 space-y-3 text-sm"><div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Subtotal</span><span id="cart-subtotal" class="font-semibold text-gray-900 dark:text-white">$0 CAD</span></div>
 <div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Delivery</span><span class="text-gray-900 dark:text-white">Calculated at confirmation</span></div>
 <div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Taxes</span><span class="text-gray-900 dark:text-white">Confirmed before payment</span></div>
-<div class="flex justify-between border-t border-gray-200 pt-3 text-base font-bold dark:border-gray-800"><span class="text-gray-900 dark:text-white">Total</span><span id="cart-total" class="text-gray-900 dark:text-white">$0 CAD + delivery/taxes</span></div></div>
+<div class="flex justify-between gap-3"><span class="font-semibold text-amber-600 dark:text-amber-400">Total face value</span><span id="cart-face-total" class="font-extrabold text-amber-600 dark:text-amber-400">$0</span></div><div class="flex justify-between border-t border-gray-200 pt-3 text-base font-bold dark:border-gray-800"><span class="text-gray-900 dark:text-white">Total</span><span id="cart-total" class="text-gray-900 dark:text-white">$0 CAD + delivery/taxes</span></div></div>
 <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">Confirm your denomination mix before payment. Discreet Purolator delivery applies.</p>
 <button type="button" class="mt-6 flex w-full items-center justify-center rounded-full bg-primary-600 px-8 py-4 font-semibold text-white">Confirm Order</button>
 <div class="mt-6 space-y-2 text-sm text-gray-600 dark:text-gray-400"><p>Purolator Delivery — tracked delivery across Canada</p><p>Discreet Packaging — nothing visible on the outside</p><p>Secure Ordering — order details confirmed before payment</p></div></aside>
@@ -35,23 +35,25 @@ Subscribe
  function load(){try{return JSON.parse(localStorage.getItem("officialprop-order")||"[]");}catch(e){return[];}}
  function save(o){localStorage.setItem("officialprop-order",JSON.stringify(o));}
  function money(n){return "$"+n.toLocaleString()+" CAD";}
+ function faceValue(m){return [20,50,100].reduce(function(s,d){return s+((m&&m[String(d)])||0)*100*d;},0);}
  function mixText(m){return [20,50,100].filter(function(d){return m[String(d)]>0;}).map(function(d){return m[String(d)]+"\u00d7$"+d;}).join(" + ");}
  function render(){
-  var order=load(),wrap=document.getElementById("cart-items"),subtotal=0;
+  var order=load(),wrap=document.getElementById("cart-items"),subtotal=0,faceTotal=0;
   document.getElementById("cart-empty").style.display=order.length?"none":"block";
   document.getElementById("cart-wrap").style.display=order.length?"grid":"none";
   wrap.innerHTML="";
   order.forEach(function(item,idx){
-   var qty=item.qty||1;subtotal+=item.price*qty;
+   var qty=item.qty||1;subtotal+=item.price*qty;var itemFace=faceValue(item.mix)*qty;faceTotal+=itemFace;
    var div=document.createElement("div");
    div.className="flex flex-col gap-4 rounded-3xl border border-gray-200 p-5 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between";
-   div.innerHTML="<div><h3 class=\"font-semibold text-gray-900 dark:text-white\"></h3><p class=\"mt-1 text-sm text-gray-600 dark:text-gray-400\"></p><p class=\"mt-1 text-sm text-gray-600 dark:text-gray-400\"></p></div>"+
+   div.innerHTML="<div><h3 class=\"font-semibold text-gray-900 dark:text-white\"></h3><p class=\"mt-1 text-sm text-gray-600 dark:text-gray-400\"></p><p class=\"mt-1 text-sm text-gray-600 dark:text-gray-400\"></p><p class=\"mt-1 text-sm font-bold text-amber-600 dark:text-amber-400\"></p></div>"+
    "<div class=\"flex items-center gap-3\"><button type=\"button\" data-act=\"minus\" class=\"flex h-11 w-11 items-center justify-center rounded-full border-2 border-gray-300 text-lg font-bold dark:border-gray-700\">\u2212</button><span class=\"w-6 text-center font-bold\">"+qty+"</span><button type=\"button\" data-act=\"plus\" class=\"flex h-11 w-11 items-center justify-center rounded-full border-2 border-gray-300 text-lg font-bold dark:border-gray-700\">+</button></div>"+
    "<div class=\"text-left sm:text-right\"><p class=\"font-semibold text-gray-900 dark:text-white\">"+money(item.price*qty)+"</p><p class=\"text-sm text-gray-500\">"+money(item.price)+" each</p><button type=\"button\" data-act=\"remove\" class=\"mt-1 text-sm font-medium text-primary-600\">Remove</button></div>";
    div.querySelector("h3").textContent=item.name;
    var ps=div.querySelectorAll("p");
    ps[0].textContent=item.stacks+" stacks \u00b7 "+item.bills.toLocaleString()+" bills";
    ps[1].textContent="Mix: "+mixText(item.mix);
+   ps[2].textContent="Face value: $"+itemFace.toLocaleString()+(qty>1?" ("+qty+" \u00d7 $"+faceValue(item.mix).toLocaleString()+")":"");
    div.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
     var o=load(),act=b.getAttribute("data-act");
     if(act==="remove")o.splice(idx,1);
@@ -62,6 +64,7 @@ Subscribe
    wrap.appendChild(div);
   });
   document.getElementById("cart-subtotal").textContent=money(subtotal);
+  document.getElementById("cart-face-total").textContent="$"+faceTotal.toLocaleString();
   document.getElementById("cart-total").textContent=money(subtotal)+" + delivery/taxes";
  }
  document.getElementById("clear-cart").addEventListener("click",function(){save([]);render();});
