@@ -73,3 +73,11 @@ img{max-width:100%}
   h1,h2{text-align:center!important}
   h2+p{text-align:center!important;margin-left:auto;margin-right:auto}
 }
+
+/* OfficialProp mobile v4: stat boxes without bubbles, as originally presented */
+@media (max-width:640px){
+  div[class*="gap-8 border-t"]>div:not([class*="w-px"]){background:none!important;border:none!important;border-radius:0!important;padding:.35rem .2rem!important;min-height:96px}
+}
+@media (max-width:640px){
+  div[class*="gap-8 border-t"] div[class*="flex items-center gap-1"]{flex-direction:column!important;align-items:center!important;gap:.15rem!important}
+}
