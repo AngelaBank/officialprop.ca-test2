@@ -59,3 +59,17 @@ img{max-width:100%}
   /* Announcement bar wraps evenly */
   div[class*="bg-gradient-to-r from-primary-600"]{padding-left:1rem;padding-right:1rem;line-height:1.45}
 }
+
+/* OfficialProp mobile v3: equal stat boxes and centered hero text */
+@media (max-width:640px){
+  div[class*="text-center lg:text-left"]{text-align:center!important}
+  div[class*="text-center lg:text-left"] h1,div[class*="text-center lg:text-left"] p{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+  div[class*="text-center lg:text-left"] [class*="flex flex-col items-center"]{align-items:center!important;justify-content:center!important}
+  /* The three stat boxes above the hero photo: identical size cards */
+  div[class*="gap-8 border-t"]{align-items:stretch!important}
+  div[class*="gap-8 border-t"]>div:not([class*="w-px"]){background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:1rem;padding:.85rem .35rem;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  div[class*="gap-8 border-t"]>div>div{display:flex;align-items:center;justify-content:center;text-align:center}
+  /* Headings and their subtitles centered on phones */
+  h1,h2{text-align:center!important}
+  h2+p{text-align:center!important;margin-left:auto;margin-right:auto}
+}
