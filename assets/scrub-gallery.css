@@ -1,0 +1,9 @@
+/* OfficialProp scrub gallery: cursor/touch scrub + auto-advance, original-site behavior in template design */
+.scrub-gallery{position:relative}
+.scrub-gallery>img.scrub-layer{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.scrub-gallery>.absolute{z-index:30}
+.scrub-gallery>img.scrub-layer.scrub-active{opacity:1}
+.scrub-bars{position:absolute;left:.75rem;right:.75rem;bottom:.6rem;z-index:20;display:flex;gap:4px;pointer-events:none}
+.scrub-bar{flex:1;height:3px;border-radius:999px;background:rgba(255,255,255,.45);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:background .25s ease}
+.scrub-bar.scrub-active{background:#fff}
+@media (prefers-reduced-motion:reduce){.scrub-gallery>img.scrub-layer{transition:none}}
