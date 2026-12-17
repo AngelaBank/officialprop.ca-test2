@@ -8,7 +8,19 @@
   // Resolve site root from this script's own URL.
   var script = document.currentScript;
   var root = script ? script.src.replace(/assets\/site-search\.js.*$/, '') : '/';
-  var items = [
+  var isFr = document.documentElement.lang === 'fr';
+  var items = isFr ? [
+    ['Pack Sample — 300 billets — 120 $', 'fr/products/sample-pack/index.html', 'sample debut 300 20 50 100 petit'],
+    ['Pack Standard — 800 billets — 210 $', 'fr/products/standard-pack/index.html', 'standard 800 20 50 100'],
+    ['Pack Mid — 1 600 billets — 350 $', 'fr/products/mid-pack/index.html', 'mid 1600 20 50 100'],
+    ['Pack Pro — 2 500 billets — 520 $', 'fr/products/pro-pack/index.html', 'pro populaire 2500 20 50 100'],
+    ['Pack Large — 4 000 billets — 760 $', 'fr/products/large-pack/index.html', 'large 4000 20 50 100'],
+    ['Pack Bulk — 6 000 billets — 1 050 $', 'fr/products/bulk-pack/index.html', 'bulk 6000 20 50 100 plus gros'],
+    ['Tous les packs', 'fr/products/index.html', 'packs boutique denominations melange'],
+    ['Guide des packs', 'fr/size-guide/index.html', 'guide comparer tailles prix'],
+    ['À propos d’OfficialProp', 'fr/about/index.html', 'a propos livraison purolator contact'],
+    ['Panier', 'fr/cart/index.html', 'panier commande checkout']
+  ] : [
     ['Sample Pack — 300 bills — $120', 'products/sample-pack/index.html', 'sample starter 300 20 50 100 small'],
     ['Standard Pack — 800 bills — $210', 'products/standard-pack/index.html', 'standard 800 20 50 100'],
     ['Mid Pack — 1,600 bills — $350', 'products/mid-pack/index.html', 'mid 1600 20 50 100'],
@@ -32,7 +44,7 @@
       return (it[0] + ' ' + it[2]).toLowerCase().indexOf(q) !== -1;
     });
     if (!hits.length) {
-      box.innerHTML = '<p style="font-size:14px;color:#6b7280;text-align:center;padding:8px">No pack matches “' + q.replace(/</g, '&lt;') + '”. Try Sample, Pro, Bulk, 20, 50 or 100.</p>';
+      box.innerHTML = '<p style="font-size:14px;color:#6b7280;text-align:center;padding:8px">' + (isFr ? 'Aucun pack ne correspond à « ' : 'No pack matches “') + q.replace(/</g, '&lt;') + (isFr ? ' ». Essayez Sample, Pro, Bulk, 20, 50 ou 100.' : '”. Try Sample, Pro, Bulk, 20, 50 or 100.') + '</p>';
     } else {
       hits.forEach(function (it) {
         var a = document.createElement('a');

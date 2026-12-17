@@ -12,5 +12,6 @@ Discreet Purolator delivery across Canada, express/signature/deferred date optio
 - Prop Canada: https://officialprop.ca/prop-canada/
 - Canadian prop money guide: https://officialprop.ca/canadian-prop-money/
 - Billets de cinéma (FR): https://officialprop.ca/billets-de-cinema/
+- Version française complète (FR): https://officialprop.ca/fr/ — full French version of the shop (packs, cart, checkout); English is the default at https://officialprop.ca/
 - FAQ: https://officialprop.ca/faq/
 - Pack guide: https://officialprop.ca/size-guide/

@@ -153,9 +153,9 @@
   function updateToggle() {
     if (!toggleBtn) return;
     toggleBtn.innerHTML = speakerSvg(enabled);
-    toggleBtn.setAttribute('aria-label', enabled ? 'Mute cash sounds' : 'Unmute cash sounds');
+    var isFr=document.documentElement.lang==='fr'; toggleBtn.setAttribute('aria-label', isFr ? (enabled?'Couper les sons d’argent':'Activer les sons d’argent') : (enabled ? 'Mute cash sounds' : 'Unmute cash sounds'));
     toggleBtn.setAttribute('aria-pressed', enabled ? 'false' : 'true');
-    toggleBtn.title = enabled ? 'Cash sounds: on' : 'Cash sounds: off';
+    toggleBtn.title = isFr ? (enabled?'Sons d’argent : activés':'Sons d’argent : coupés') : (enabled ? 'Cash sounds: on' : 'Cash sounds: off');
     toggleBtn.style.opacity = enabled ? '1' : '0.55';
   }
   function addToggle() {

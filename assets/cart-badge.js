@@ -49,7 +49,7 @@
       if (link) {
         link.setAttribute(
           'aria-label',
-          count > 0 ? 'Cart, ' + count + (count === 1 ? ' item' : ' items') : 'Cart'
+          (document.documentElement.lang==='fr' ? (count>0 ? 'Panier, '+count+(count===1?' article':' articles') : 'Panier') : (count > 0 ? 'Cart, ' + count + (count === 1 ? ' item' : ' items') : 'Cart'))
         );
       }
     });
