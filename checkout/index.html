@@ -300,7 +300,7 @@ function renderPay(){
   $('pay-addr').textContent=CFG.b; liveRate('bitcoin','BTC',t.total)}
  else if(payM==='zcash'){$('pay-inst-text').textContent='Send the exact Zcash amount for '+money(t.total)+' to this address, then place your order and send us a screenshot to confirm.';
   $('pay-addr').textContent=CFG.z; liveRate('zcash','ZEC',t.total)}
- else{$('pay-inst-text').textContent='Send exactly '+money(t.total)+' by Interac e-Transfer to this email, using the security answer shown after you place your order. Then send us a screenshot to confirm.';
+ else{$('pay-inst-text').innerHTML='Send exactly '+money(t.total)+' by Interac e-Transfer to this email.<br><br><strong>IMPORTANT — write NOTHING anywhere:</strong> no message, no note, nothing. The ONLY thing you write is the security question and answer:<br>Security question: <strong>Paye?</strong><br>Security answer: <strong>Canada</strong><br><br>If these instructions are not followed exactly, your payment could be refused. Then send us a screenshot to confirm.';}
   $('pay-addr').textContent=CFG.i; $('live-rate').textContent=''}
 }
 function liveRate(id,sym,total){
@@ -387,7 +387,7 @@ $('order-form').addEventListener('submit',function(ev){
  .then(function(res){if(!res.ok&&res.status!==204)throw new Error('send failed');
   $('order-form').classList.add('hidden');
   $('success').classList.remove('hidden');
-  $('success-text').textContent='Thank you! Your order '+ref+' has been received. '+(payM==='interac'?'Send your Interac e-Transfer using security answer: Canada. ':'Send your payment to the address shown in Step 1. ')+'Then send us a screenshot to confirm.';
+  $('success-text').textContent='Thank you! Your order '+ref+' has been received. '+(payM==='interac'?'Send your Interac e-Transfer and write NOTHING anywhere — no message, no note. The only thing you write is the security question: Paye? and the security answer: Canada. If these instructions are not followed exactly, your payment could be refused. ':'Send your payment to the address shown in Step 1. ')+'Then send us a screenshot to confirm.';
   $('success-summary').innerHTML='<p><strong>Total:</strong> '+money(t.total)+' · <strong>Face value:</strong> '+whole(t.face)+'</p><p class="mt-2 whitespace-pre-line">'+items.replace(/</g,'&lt;')+'</p>';
   localStorage.removeItem('officialprop-order');cart=[];
   window.scrollTo({top:0,behavior:'smooth'});
