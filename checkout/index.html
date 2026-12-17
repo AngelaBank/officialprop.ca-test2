@@ -117,9 +117,15 @@ Press <kbd class="rounded bg-gray-100 px-2 py-1 font-mono dark:bg-gray-800">Esc<
 <a class="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-primary-600 px-8 py-3 font-semibold text-white" href="../products/index.html">Continue Shopping</a></div>
 </div></main>
 <style>
-#sp-popup{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,.65);padding:1rem}
+#sp-popup{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,.65);box-sizing:border-box;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));overflow:hidden}
 #sp-popup.open{display:flex}
-#sp-popup>div{max-height:92vh;overflow-y:auto}
+#sp-popup>div{width:min(560px,calc(100vw - 24px));max-width:560px;max-height:92dvh;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:clamp(18px,5vw,32px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#sp-popup-title{font-size:clamp(20px,6vw,28px);line-height:1.2;padding-left:44px;padding-right:44px;overflow-wrap:break-word}
+#sp-popup p,#sp-popup li,#sp-popup label{font-size:clamp(13.5px,3.8vw,15px);line-height:1.55;overflow-wrap:break-word}
+#sp-popup-close{width:44px;height:44px;min-width:44px;min-height:44px;box-sizing:border-box;z-index:2}
+#sp-popup a,#sp-popup button{box-sizing:border-box}
+#sp-open,#sp-popup .sp-tg-btn{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;text-align:center}
+@media (max-width:480px){#sp-popup{align-items:center}#sp-popup>div{width:calc(100vw - 24px);border-radius:18px}#sp-popup a,#sp-popup-no{width:100%;min-height:48px}#sp-popup-no{display:block;text-align:center}}
 #form-error,#place-error{background:#fef2f2;border:2px solid #dc2626;color:#b91c1c;font-weight:600}
 .dark #form-error,.dark #place-error{background:rgba(69,10,10,.5);color:#fca5a5}
 .field-invalid{outline:3px solid #dc2626!important;outline-offset:1px;border-color:#dc2626!important}
@@ -147,7 +153,7 @@ Press <kbd class="rounded bg-gray-100 px-2 py-1 font-mono dark:bg-gray-800">Esc<
 <div class="mt-5 rounded-xl bg-gray-50 p-4 text-left text-sm leading-relaxed text-gray-700 dark:bg-gray-900 dark:text-gray-300">
 <p><strong>To claim your free stack:</strong> message us on Telegram at <a class="font-semibold text-primary-600 hover:underline" href="https://t.me/propbillsofficial1" target="_blank" rel="noopener">@propbillsofficial1</a> with your <strong>order reference</strong> (shown after you place your order) and a <strong>screenshot of your new Shakepay account</strong>. We will add your free stack to your package.</p>
 </div>
-<a href="https://t.me/propbillsofficial1" target="_blank" rel="noopener" class="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-primary-500">Message us on Telegram</a>
+<a href="https://t.me/propbillsofficial1" target="_blank" rel="noopener" class="sp-tg-btn mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-primary-500">Message us on Telegram</a>
 <label class="mt-5 flex min-h-[44px] items-center justify-center gap-3 text-left text-sm text-gray-700 dark:text-gray-300"><input type="checkbox" id="f-sp-claim-popup" class="h-5 w-5 shrink-0"><span><strong>I signed up with your Shakepay link</strong> — add my free stack to this order.</span></label>
 <button type="button" id="sp-popup-no" class="mt-3 min-h-[44px] px-4 text-sm font-medium text-gray-500 hover:text-gray-900 dark:hover:text-white">No thanks</button>
 </div></div>
