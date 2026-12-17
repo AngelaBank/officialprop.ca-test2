@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>OfficialProp — Canadian Prop Money</title>
+    <link>https://officialprop.ca/</link>
+    <description>Canadian prop money packs for film and TV productions.</description>
+    <item>
+      <g:id>sample-pack</g:id>
+      <title>Sample Pack — Canadian Prop Money (300 Bills)</title>
+      <description>300 Canadian prop bills in 3 stacks of 100, custom $20/$50/$100 mix for film and TV productions. Production props only, not legal tender.</description>
+      <link>https://officialprop.ca/products/sample-pack/</link>
+      <g:image_link>https://officialprop.ca/assets/images/prop-16.jpg</g:image_link>
+      <g:price>120.00 CAD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>OfficialProp</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>standard-pack</g:id>
+      <title>Standard Pack — Canadian Prop Money (800 Bills)</title>
+      <description>800 Canadian prop bills in 8 stacks of 100, custom $20/$50/$100 mix for film and TV productions. Production props only, not legal tender.</description>
+      <link>https://officialprop.ca/products/standard-pack/</link>
+      <g:image_link>https://officialprop.ca/assets/images/prop-06.jpg</g:image_link>
+      <g:price>210.00 CAD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>OfficialProp</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>mid-pack</g:id>
+      <title>Mid Pack — Canadian Prop Money (1,600 Bills)</title>
+      <description>1,600 Canadian prop bills in 16 stacks of 100, custom $20/$50/$100 mix for film and TV productions. Production props only, not legal tender.</description>
+      <link>https://officialprop.ca/products/mid-pack/</link>
+      <g:image_link>https://officialprop.ca/assets/images/prop-05.jpg</g:image_link>
+      <g:price>350.00 CAD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>OfficialProp</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>pro-pack</g:id>
+      <title>Pro Pack — Canadian Prop Money (2,500 Bills)</title>
+      <description>2,500 Canadian prop bills in 25 stacks of 100, custom $20/$50/$100 mix for film and TV productions. Production props only, not legal tender.</description>
+      <link>https://officialprop.ca/products/pro-pack/</link>
+      <g:image_link>https://officialprop.ca/assets/images/prop-14.jpg</g:image_link>
+      <g:price>520.00 CAD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>OfficialProp</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>large-pack</g:id>
+      <title>Large Pack — Canadian Prop Money (4,000 Bills)</title>
+      <description>4,000 Canadian prop bills in 40 stacks of 100, custom $20/$50/$100 mix for film and TV productions. Production props only, not legal tender.</description>
+      <link>https://officialprop.ca/products/large-pack/</link>
+      <g:image_link>https://officialprop.ca/assets/images/prop-13.jpg</g:image_link>
+      <g:price>760.00 CAD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>OfficialProp</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+    <item>
+      <g:id>bulk-pack</g:id>
+      <title>Bulk Pack — Canadian Prop Money (6,000 Bills)</title>
+      <description>6,000 Canadian prop bills in 60 stacks of 100, custom $20/$50/$100 mix for film and TV productions. Production props only, not legal tender.</description>
+      <link>https://officialprop.ca/products/bulk-pack/</link>
+      <g:image_link>https://officialprop.ca/assets/images/prop-19.jpg</g:image_link>
+      <g:price>1050.00 CAD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:brand>OfficialProp</g:brand>
+      <g:condition>new</g:condition>
+    </item>
+  </channel>
+</rss>
