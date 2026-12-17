@@ -30,6 +30,7 @@ Press <kbd class="rounded bg-gray-100 px-2 py-1 font-mono dark:bg-gray-800">Esc<
 <button type="button" data-pay="zcash" class="pay-btn min-h-[44px] rounded-xl border-2 border-gray-300 px-4 py-4 font-semibold text-gray-900 dark:border-gray-600 dark:text-white">Zcash (ZEC)<span class="block text-xs font-normal text-gray-500">Crypto bonus included</span></button>
 <button type="button" data-pay="interac" class="pay-btn min-h-[44px] rounded-xl border-2 border-gray-300 px-4 py-4 font-semibold text-gray-900 dark:border-gray-600 dark:text-white">Interac e-Transfer<span class="block text-xs font-normal text-gray-500">Canadian customers</span></button>
 </div>
+<div id="sp-step1-link" class="sp-referral-link sp-step1-link" style="display:block;width:100%;max-width:100%;box-sizing:border-box;margin:16px 0 0;padding:14px 16px;text-align:center;font-size:15px;line-height:1.45;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;color:#065f46;overflow-wrap:anywhere"><span style="display:block;font-weight:700">Pay with Shakepay and get $20 + 1 FREE stack from us</span><span style="display:block;margin-top:4px">Sign up with our Shakepay link:</span><a class="sp-referral-link-anchor" href="https://shakepay.me/r/WJAQEX2" target="_blank" rel="noopener" style="display:flex;width:100%;min-height:44px;box-sizing:border-box;align-items:center;justify-content:center;padding:8px 4px;color:#047857;font-weight:700;text-decoration:underline;word-break:break-all;overflow-wrap:anywhere">shakepay.me/r/WJAQEX2</a></div>
 <div id="sp-nudge" class="mt-6 hidden rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
 <p class="font-display text-lg font-bold">Wait — same Interac, but you would miss the bonuses</p>
 <p class="mt-2">Paying us directly by Interac e-Transfer gets you <strong>your order only</strong>. If instead you send that <strong>same Interac e-Transfer to Shakepay</strong>, buy Bitcoin and send it to us, there is <strong>no difference and no extra cost for you</strong> — and you also get <strong>$20 from Shakepay</strong> with our link, <strong>1 free stack from us</strong>, and <strong><span id="sp-nudge-bonus">crypto bonus stacks</span></strong> (1 free stack per $100).</p>
@@ -175,6 +176,27 @@ main img{height:auto}
 #order-form aside dd{text-align:right;margin-left:auto}
 #btn-place{width:100%;max-width:100%;min-height:48px;white-space:normal}
 #place-error,#form-error{width:100%;max-width:100%;overflow-wrap:break-word;padding:14px}
+
+/* Step 1 Shakepay link: always visible under payment buttons */
+.sp-step1-link{width:100%;max-width:100%}
+.sp-step1-link a{min-height:44px}
+/* Mobile Step 1: wider, de-bubbled (fewer nested bordered panels) */
+@media(max-width:640px){
+#order-form>div>section:first-of-type{padding:16px 12px;border-radius:16px}
+#order-form [role="radiogroup"]{gap:10px;margin-top:16px}
+.pay-btn{padding:12px 10px;border-radius:12px}
+.sp-step1-link{border:0!important;border-radius:12px;padding:12px!important;margin-top:14px!important}
+#sp-nudge,#shakepay,#pay-instructions,#sp-claim-wrap{border:0!important;box-shadow:none!important;border-radius:12px;padding:14px 12px!important;margin-top:16px!important}
+#bonus{margin-top:16px!important}
+#shakepay>div:not(#sp-body){border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0;padding:0!important;margin-top:12px!important}
+.dark #shakepay>div:not(#sp-body){background:transparent!important}
+#sp-body>div{border:0!important;box-shadow:none!important}
+#sp-body .rounded-lg{background:transparent!important;padding:0!important;border-radius:0}
+#pay-addr{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;padding:8px 0!important}
+.dark #pay-addr{background:transparent!important}
+#bonus-rows>div{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0;padding:8px 0!important}
+#btc-qr-wrap img{box-shadow:none!important}
+}
 </style>
 <style>
 #sp-popup{display:none;pointer-events:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,.65);box-sizing:border-box;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));overflow:hidden}
