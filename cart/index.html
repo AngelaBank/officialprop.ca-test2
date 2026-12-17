@@ -25,6 +25,7 @@ Press <kbd class="rounded bg-gray-100 px-2 py-1 font-mono dark:bg-gray-800">Esc<
 <div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Taxes</span><span class="text-gray-900 dark:text-white">Confirmed before payment</span></div>
 <div class="flex justify-between gap-3"><span class="font-semibold text-amber-600 dark:text-amber-400">Total face value</span><span id="cart-face-total" class="font-extrabold text-amber-600 dark:text-amber-400">$0</span></div><div class="flex justify-between border-t border-gray-200 pt-3 text-base font-bold dark:border-gray-800"><span class="text-gray-900 dark:text-white">Total</span><span id="cart-total" class="text-gray-900 dark:text-white">$0 CAD + delivery/taxes</span></div></div>
 <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">Confirm your denomination mix before payment. Discreet Purolator delivery applies.</p>
+<div id="sp-cart-banner" class="mt-6 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-center dark:border-emerald-800 dark:bg-emerald-950/40"><p class="font-display text-base font-bold text-emerald-800 dark:text-emerald-300">🎁 Before you check out: get $20 from Shakepay + 1 FREE stack from us</p><p class="mt-2 text-sm leading-relaxed text-emerald-900 dark:text-emerald-200">You fund Shakepay by the <strong>same Interac e-Transfer</strong> you would send us directly — no difference, no extra cost. Pay in Bitcoin through Shakepay and also get <strong>crypto bonus stacks</strong> (1 free stack per $100). Tick the Shakepay box at checkout and message us on Telegram <strong>@propbillsofficial1</strong> to claim your free stack.</p></div>
 <a type="button" class="mt-6 flex w-full items-center justify-center rounded-full bg-primary-600 px-8 py-4 font-semibold text-white" href="../checkout/index.html">Confirm Order</a>
 <div class="mt-6 space-y-2 text-sm text-gray-600 dark:text-gray-400"><p>Purolator Delivery — tracked delivery across Canada</p><p>Discreet Packaging — nothing visible on the outside</p><p>Secure Ordering — order details confirmed before payment</p></div></aside>
 </div></section></main> <footer class="bg-gray-50 dark:bg-gray-900"> <!-- Newsletter --> <div class="border-b border-gray-200 dark:border-gray-800"> <div class="mx-auto max-w-7xl px-4 py-12 lg:px-8"> <div class="flex flex-col items-center justify-between gap-6 lg:flex-row"> <div class="text-center lg:text-left"> <h3 class="font-display text-xl font-bold text-gray-900 dark:text-white">Join the OfficialProp Club</h3> <p class="mt-1 text-gray-600 dark:text-gray-400">Get production pack updates and new denomination options.</p> </div> <form class="flex w-full max-w-md gap-3"> <input class="min-w-0 flex-1 rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white" placeholder="Enter your email" type="email"/> <button class="rounded-lg bg-primary-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-700" type="submit">
@@ -69,6 +70,58 @@ Subscribe
  }
  document.getElementById("clear-cart").addEventListener("click",function(){save([]);render();});
  render();
+})();
+</script>
+<style>#sp-popup{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,.65);box-sizing:border-box;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));overflow:hidden}
+#sp-popup.open{display:flex}
+#sp-popup>div{width:min(560px,calc(100vw - 24px));max-width:560px;max-height:92dvh;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:clamp(18px,5vw,32px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#sp-popup-title{font-size:clamp(20px,6vw,28px);line-height:1.2;padding-left:44px;padding-right:44px;overflow-wrap:break-word}
+#sp-popup p,#sp-popup li,#sp-popup label{font-size:clamp(13.5px,3.8vw,15px);line-height:1.55;overflow-wrap:break-word}
+#sp-popup-close{width:44px;height:44px;min-width:44px;min-height:44px;box-sizing:border-box;z-index:2}
+#sp-popup a,#sp-popup button{box-sizing:border-box}
+#sp-open,#sp-popup .sp-tg-btn{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;text-align:center}
+@media (max-width:480px){#sp-popup{align-items:center}#sp-popup>div{width:calc(100vw - 24px);border-radius:18px}#sp-popup a,#sp-popup-no{width:100%;min-height:48px}#sp-popup-no{display:block;text-align:center}}
+</style>
+<!-- Shakepay referral popup (before checkout) -->
+<div id="sp-popup" class="fixed inset-0 hidden items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="sp-popup-title">
+<div class="relative w-full overflow-y-auto rounded-2xl bg-white text-center shadow-2xl dark:bg-gray-800">
+<button type="button" id="sp-popup-close" aria-label="Close" class="absolute right-3 top-3 flex items-center justify-center rounded-full text-2xl text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white">×</button>
+<p class="text-4xl" aria-hidden="true">🎁</p>
+<h2 id="sp-popup-title" class="mt-3 font-display font-bold text-gray-900 dark:text-white">Get $20 from Shakepay + 1 FREE stack from us</h2>
+<p class="mt-3 leading-relaxed text-gray-600 dark:text-gray-300">Before you check out: new to Shakepay? Sign up through <strong>our Shakepay link</strong> and <strong>Shakepay gives you $20</strong> — and <strong>we add 1 free 100-bill stack</strong> to your order, on top of your crypto bonus stacks.</p>
+<div class="mt-5 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-left leading-relaxed text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
+<p class="font-display text-base font-bold">Same money, same Interac — just more bonuses for you.</p>
+<p class="mt-2">You send an <strong>Interac e-Transfer either way</strong>:</p>
+<ul class="mt-2 list-disc space-y-1 pl-5">
+<li><strong>Direct Interac to us</strong> = your order only. No bonuses.</li>
+<li><strong>Interac to Shakepay</strong>, buy Bitcoin, send it to us = <strong>the same Interac from your bank, no extra cost</strong>, PLUS <strong>$20 from Shakepay</strong> with our link, PLUS <strong>1 free stack from us</strong>, PLUS your <strong>crypto bonus stacks</strong> (1 free stack per $100).</li>
+</ul>
+<p class="mt-2">For you, it comes to the same thing — Shakepay is entirely to your advantage. The only extra step is a one-time Shakepay account verification (KYC), and your first transfer may take a few minutes.</p>
+</div>
+<a id="sp-open" href="https://shakepay.com" target="_blank" rel="noopener" class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-emerald-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-emerald-500">Open Shakepay</a>
+<div class="mt-5 rounded-xl bg-gray-50 p-4 text-left leading-relaxed text-gray-700 dark:bg-gray-900 dark:text-gray-300">
+<p><strong>To claim your free stack:</strong> at checkout, choose Bitcoin and tick <strong>“I signed up with your Shakepay link”</strong>, then message us on Telegram at <a class="font-semibold text-primary-600 hover:underline" href="https://t.me/propbillsofficial1" target="_blank" rel="noopener">@propbillsofficial1</a> with your <strong>order reference</strong> and a <strong>screenshot of your new Shakepay account</strong>. We will add your free stack to your package.</p>
+</div>
+<a href="https://t.me/propbillsofficial1" target="_blank" rel="noopener" class="sp-tg-btn mt-4 inline-flex w-full items-center justify-center rounded-full bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-primary-500">Message us on Telegram</a>
+<button type="button" id="sp-popup-no" class="mt-3 px-4 text-sm font-medium text-gray-500 hover:text-gray-900 dark:hover:text-white">No thanks</button>
+</div></div>
+<script>
+(function(){
+// TODO: replace with our Shakepay referral link (clients get $20 from Shakepay + 1 free stack from us).
+const SHAKEPAY_REFERRAL_URL = "";
+var shown=false; try{shown=sessionStorage.getItem('officialprop-sp-popup')==='1'}catch(e){}
+var m=document.getElementById('sp-popup');
+function openSp(){if(shown||!m)return; shown=true;
+ document.getElementById('sp-open').href=SHAKEPAY_REFERRAL_URL||'https://shakepay.com';
+ m.classList.remove('hidden'); m.classList.add('open'); document.body.style.overflow='hidden';
+ document.getElementById('sp-popup-close').focus();}
+function closeSp(){m.classList.remove('open'); m.classList.add('hidden'); document.body.style.overflow='';
+ try{sessionStorage.setItem('officialprop-sp-popup','1')}catch(e){}}
+document.getElementById('sp-popup-close').addEventListener('click',closeSp);
+document.getElementById('sp-popup-no').addEventListener('click',closeSp);
+m.addEventListener('click',function(ev){if(ev.target===this)closeSp()});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&m.classList.contains('open'))closeSp()});
+if(!shown)setTimeout(openSp,800);
 })();
 </script>
 </body> </html> <script type="module">var e=e=>{let t=document.querySelector(`.cart-item[data-product-id="${e}"]`);t&&(t.classList.add(`opacity-0`,`scale-95`,`transition-all`,`duration-300`),setTimeout(()=>{t.remove(),n()},300))},t=(e,t)=>{let n=parseInt(e.value,10)+t;n=Math.max(1,Math.min(10,n)),e.value=String(n)},n=()=>{let e=document.querySelectorAll(`.cart-item`),t=document.getElementById(`empty-cart`),n=document.getElementById(`cart-items`);e.length===0&&(n&&n.classList.add(`hidden`),t&&t.classList.remove(`hidden`))},r=()=>{if(confirm(`Are you sure you want to clear your cart?`)){let e=document.querySelectorAll(`.cart-item`);e.forEach((e,t)=>{setTimeout(()=>{e.classList.add(`opacity-0`,`scale-95`,`transition-all`,`duration-300`)},t*100)}),setTimeout(n,e.length*100+300)}};document.addEventListener(`DOMContentLoaded`,()=>{document.querySelectorAll(`.remove-item`).forEach(t=>{t.addEventListener(`click`,()=>{let n=t.dataset.productId;n&&e(n)})}),document.querySelectorAll(`.quantity-btn`).forEach(e=>{e.addEventListener(`click`,()=>{let n=e.dataset.action,r=e.parentElement?.querySelector(`input`);r&&t(r,n===`increase`?1:-1)})});let n=document.getElementById(`clear-cart`);n&&n.addEventListener(`click`,r)});</script>
