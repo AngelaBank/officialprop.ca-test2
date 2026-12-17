@@ -59,6 +59,10 @@ Press <kbd class="rounded bg-gray-100 px-2 py-1 font-mono dark:bg-gray-800">Esc<
 <label id="sp-claim-wrap" class="mt-6 hidden min-h-[44px] items-center gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 dark:border-emerald-800 dark:bg-emerald-950/40"><input type="checkbox" id="f-sp-claim" class="h-5 w-5 shrink-0"><span class="text-sm text-gray-700 dark:text-gray-300"><strong>I signed up with your Shakepay link</strong> — add my extra FREE 100-bill stack (on top of the crypto bonus). I will message you on Telegram <strong>@propbillsofficial1</strong> with my order reference / screenshot of my new Shakepay account to claim it.</span></label>
 <div id="pay-instructions" class="mt-6 hidden rounded-xl bg-gray-50 p-5 dark:bg-gray-900">
 <p id="pay-inst-text" class="text-sm text-gray-600 dark:text-gray-400"></p>
+<div id="btc-qr-wrap" class="hidden" style="text-align:center;margin-top:14px">
+<img src="../assets/images/btc-qr.png" alt="Bitcoin payment QR code" width="220" height="220" style="display:block;margin:0 auto;width:min(220px,70vw);height:auto;background:#fff;padding:10px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.12)">
+<p style="margin-top:8px;font-size:13px;color:#6b7280">Scan with your wallet or Shakepay</p>
+</div>
 <p id="pay-addr" class="mt-3 break-all rounded-lg bg-white p-4 font-mono text-sm font-semibold text-gray-900 dark:bg-gray-800 dark:text-white"></p>
 <button type="button" id="copy-addr" class="mt-3 min-h-[44px] rounded-full bg-primary-600 px-6 py-2 font-semibold text-white">Copy</button>
 <p id="live-rate" class="mt-3 text-sm text-gray-500"></p></div>
@@ -288,7 +292,7 @@ function renderPay(){
  $('sp-nudge-bonus').textContent=nb>0?(nb+' crypto bonus free stack'+(nb>1?'s':'')):'crypto bonus stacks';
  var cw=$('sp-claim-wrap');cw.classList.toggle('hidden',payM!=='bitcoin');cw.classList.toggle('flex',payM==='bitcoin');
  if(payM==='bitcoin'&&!spPopupShown)openSpPopup();
- var box=$('pay-instructions');
+ var box=$('pay-instructions'); var qw=$('btc-qr-wrap'); if(qw)qw.classList.toggle('hidden',payM!=='bitcoin');
  if(!payM){box.classList.add('hidden');return}
  box.classList.remove('hidden');
  var t=totals();
