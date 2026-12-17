@@ -317,11 +317,11 @@ function renderPay(){
  if(!payM){box.classList.add('hidden');return}
  box.classList.remove('hidden');
  var t=totals();
- if(payM==='bitcoin'){$('pay-inst-text').textContent='Send the exact Bitcoin amount for '+money(t.total)+' to this address, then place your order and send us a screenshot to confirm. Shakepay is the easiest Canadian way to do this — see the guide above.';
+ if(payM==='bitcoin'){$('pay-inst-text').textContent='Send the exact Bitcoin amount for '+money(t.total)+' to this address, When you tap Send, take a screenshot of the sent transaction and send it to us right away on Telegram @propbillsofficial1 with the name on your order — this speeds up processing your order. Shakepay is the easiest Canadian way to do this — see the guide above.';
   $('pay-addr').textContent=CFG.b; liveRate('bitcoin','BTC',t.total)}
- else if(payM==='zcash'){$('pay-inst-text').textContent='Send the exact Zcash amount for '+money(t.total)+' to this address, then place your order and send us a screenshot to confirm.';
+ else if(payM==='zcash'){$('pay-inst-text').textContent='Send the exact Zcash amount for '+money(t.total)+' to this address, When you tap Send, take a screenshot of the sent transaction and send it to us right away on Telegram @propbillsofficial1 with the name on your order — this speeds up processing your order.';
   $('pay-addr').textContent=CFG.z; liveRate('zcash','ZEC',t.total)}
- else{$('pay-inst-text').innerHTML='Send exactly '+money(t.total)+' by Interac e-Transfer to this email.<br><br><strong>IMPORTANT — write NOTHING anywhere:</strong> no message, no note, nothing. The ONLY thing you write is the security question and answer:<br>Security question: <strong>Country?</strong><br>Security answer: <strong>Canada</strong><br><br>If these instructions are not followed exactly, your payment could be refused. Once your payment is sent, send us a screenshot of the payment on Telegram @propbillsofficial1, along with the name you used on your order, so we can match it to your order.';
+ else{$('pay-inst-text').innerHTML='Send exactly '+money(t.total)+' by Interac e-Transfer to this email.<br><br><strong>IMPORTANT — write NOTHING anywhere:</strong> no message, no note, nothing. The ONLY thing you write is the security question and answer:<br>Security question: <strong>Country?</strong><br>Security answer: <strong>Canada</strong><br><br>If these instructions are not followed exactly, your payment could be refused. When you tap Send on your Interac e-Transfer, take a screenshot of it and send it to us right away on Telegram @propbillsofficial1, along with the name you used on your order — this speeds up processing your order.';
   $('pay-addr').textContent=CFG.i; $('live-rate').textContent=''}
 }
 function liveRate(id,sym,total){
@@ -408,7 +408,7 @@ $('order-form').addEventListener('submit',function(ev){
  .then(function(res){if(!res.ok&&res.status!==204)throw new Error('send failed');
   $('order-form').classList.add('hidden');
   $('success').classList.remove('hidden');
-  $('success-text').textContent='Thank you! Your order '+ref+' has been received. '+(payM==='interac'?'Send your Interac e-Transfer and write NOTHING anywhere — no message, no note. The only thing you write is the security question: Country? and the security answer: Canada. If these instructions are not followed exactly, your payment could be refused. ':'Send your payment to the address shown in Step 1. ')+'Once your payment is sent, send us a screenshot of the payment on Telegram @propbillsofficial1, along with the name you used on your order, so we can match it to your order.';
+  $('success-text').textContent='Thank you! Your order '+ref+' has been received. '+(payM==='interac'?'Send your Interac e-Transfer and write NOTHING anywhere — no message, no note. The only thing you write is the security question: Country? and the security answer: Canada. If these instructions are not followed exactly, your payment could be refused. ':'Send your payment to the address shown in Step 1. ')+'When you tap Send on your Interac e-Transfer, take a screenshot of it and send it to us right away on Telegram @propbillsofficial1, along with the name you used on your order — this speeds up processing your order.';
   $('success-summary').innerHTML='<p><strong>Total:</strong> '+money(t.total)+' · <strong>Face value:</strong> '+whole(t.face)+'</p><p class="mt-2 whitespace-pre-line">'+items.replace(/</g,'&lt;')+'</p>';
   localStorage.removeItem('officialprop-order');cart=[];
   window.scrollTo({top:0,behavior:'smooth'});
