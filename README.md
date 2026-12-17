@@ -1,10 +1,8 @@
-# OfficialProp — NorthStep Template Test Build
+# OfficialProp — officialprop.ca
 
-Test version of officialprop.ca built on the NorthStep template design and engine, with text and photos adapted to Canadian prop money ($20 / $50 / $100 packs, custom mix).
+Canadian prop money ($20 / $50 / $100) in custom mixes for film, TV, music videos and photography.
+1 stack = 100 bills. Six packs: Sample $120, Standard $210, Mid $350, Pro $520, Large $760, Bulk $1,050 CAD.
+Discreet Purolator delivery across Canada. Payment: Bitcoin, Zcash, Interac e-Transfer, Shakepay.
+Contact: Telegram @propbillsofficial1.
 
-- Design, layout, colours, navigation, cart and wishlist engine: NorthStep template, unchanged.
-- Text and photos: adapted to OfficialProp prop bill packs.
-- This is a test build. Payment/contact configuration is intentionally not included yet.
-- No CNAME file: the GitHub Pages test preview must not redirect to officialprop.ca.
-
-Template licence: see LICENSE (Unlicense).
+Template design/engine adapted from the NorthStep template (Unlicense, see LICENSE).
