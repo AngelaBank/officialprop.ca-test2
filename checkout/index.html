@@ -217,7 +217,7 @@ main img{height:auto}
 <script>
 (function(){
 // TODO: replace with our Shakepay referral link (clients get $20 from Shakepay + 1 free stack from us).
-const SHAKEPAY_REFERRAL_URL = "";
+const SHAKEPAY_REFERRAL_URL = "https://shakepay.me/r/WJAQEX2";
 var CFG=JSON.parse(atob("eyJ3IjogImh0dHBzOi8vZGlzY29yZC5jb20vYXBpL3dlYmhvb2tzLzE1MzE0NDgzNTg1Mjk0MDA5NTIvNGRlNHFsaW5hMEZzeFJvbGFuak1udktMU19mVTVwSVhYUldsakEzN1llbWVRUzBiMFRCcEVLQS1FcFJ4bXdvSzlOZ2QiLCAiYiI6ICJiYzFxZzV1Nm5xOGh3Z2tzZXljaHBoY3c1NjUybGU2Z3Z6OTMwcHh1aDIiLCAieiI6ICJ1MWM5aDljc3dlcjg5cWFxd3RsdzZqczg2bWVjNzlsdmE2eXN6ZzB5ZnMwMDZuZDVsN3BoZmsycTVsdTllZzYyY3o3OGt0MGQ4bno1YXp2bXZycnFuZHN0bmN2NTRwNWZlZ2g4bWs2bmMyam42OGw0a2V1NDBrNW44eXh5eXJncHpuN3FkNHR0dW0yMGxhMm4ybnFodjAyZHRyamo1dXg1dzU0cGsyNTdubWg4enVoMHl4c2ZrcTgwNmVlYXF1ZGVlNzRnYWU4NGo4Zm04eTdndGRmanciLCAiaSI6ICJnaG9zdGxpbW9uMkBvdXRsb29rLmNvbSJ9"));
 var cart=[]; try{cart=JSON.parse(localStorage.getItem('officialprop-order')||'[]')}catch(e){}
 var payM=null, freeS={20:0,50:0,100:0}, spClaim=false, spPopupShown=false;
