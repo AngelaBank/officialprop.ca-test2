@@ -116,6 +116,63 @@ Press <kbd class="rounded bg-gray-100 px-2 py-1 font-mono dark:bg-gray-800">Esc<
 <div id="success-summary" class="mt-5 text-left text-sm text-gray-700 dark:text-gray-300"></div>
 <a class="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-primary-600 px-8 py-3 font-semibold text-white" href="../products/index.html">Continue Shopping</a></div>
 </div></main>
+<style id="checkout-mobile-fix">
+/* Checkout layout: explicit rules (compiled template CSS lacks several
+   checkout-only utilities such as break-all, p-5, space-y-*, sm:grid-cols-3) */
+html,body{overflow-x:hidden}
+main,main *{box-sizing:border-box}
+main>div{width:100%;max-width:80rem;margin-left:auto;margin-right:auto;padding-left:12px;padding-right:12px}
+@media(min-width:640px){main>div{padding-left:16px;padding-right:16px}}
+@media(min-width:1024px){main>div{padding-left:32px;padding-right:32px}}
+main h1{font-size:clamp(28px,8vw,40px);line-height:1.15;overflow-wrap:break-word}
+main h2{overflow-wrap:break-word}
+#order-form{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;width:100%;max-width:100%;min-width:0}
+@media(min-width:1024px){#order-form{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}}
+#order-form>div{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;min-width:0;width:100%}
+#order-form section,#order-form aside,#empty,#success{width:100%;max-width:100%;min-width:0;padding:clamp(16px,5vw,32px)}
+#empty,#success{margin-left:auto;margin-right:auto}
+@media(min-width:1024px){#order-form aside{position:sticky;top:96px;height:fit-content}}
+/* Payment method buttons */
+#order-form [role="radiogroup"]{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%}
+@media(min-width:640px){#order-form [role="radiogroup"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pay-btn{width:100%;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:break-word}
+/* All payment panels full container width, incl. Interac bubble */
+#sp-nudge,#shakepay,#pay-instructions,#bonus,#sp-claim-wrap{width:100%;max-width:100%;min-width:0;padding:clamp(14px,4.5vw,20px);overflow-wrap:break-word}
+#sp-claim-wrap{display:flex}
+#sp-claim-wrap.hidden{display:none}
+#sp-nudge p,#shakepay p,#shakepay li,#pay-instructions p,#bonus p{overflow-wrap:break-word;max-width:100%}
+#sp-toggle{display:flex;width:100%;max-width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+#sp-toggle>span:first-child{min-width:0;flex:1 1 auto}
+#sp-arrow{flex:0 0 auto}
+#sp-body,#sp-body>div{width:100%;max-width:100%;min-width:0}
+#sp-body>*+*{margin-top:16px}
+#sp-switch{width:100%;max-width:100%;min-height:44px;white-space:normal}
+@media(min-width:640px){#sp-switch{width:auto}}
+/* Long addresses / URLs */
+#pay-addr{width:100%;max-width:100%;word-break:break-all;overflow-wrap:anywhere;white-space:normal;font-size:clamp(12px,3.6vw,14px);line-height:1.5;padding:clamp(10px,3.5vw,16px)}
+#copy-addr{width:100%;max-width:100%;min-height:44px}
+@media(min-width:640px){#copy-addr{width:auto}}
+main img,main svg{max-width:100%}
+main img{height:auto}
+/* Bonus assignment rows */
+#bonus-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%}
+#bonus-rows>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:100%;min-width:0;padding:12px 14px}
+#bonus-rows button{min-width:44px;min-height:44px;flex:0 0 auto}
+/* Contact form grid + inputs */
+#order-form section:nth-of-type(2)>div:first-of-type{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%}
+@media(min-width:640px){#order-form section:nth-of-type(2)>div:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#order-form label{min-width:0;max-width:100%}
+#order-form input,#order-form select,#order-form textarea{width:100%;max-width:100%;min-width:0;min-height:44px;font-size:16px}
+#order-form input[type="checkbox"]{width:20px;height:20px;min-height:20px;flex:0 0 auto}
+#order-form .space-y-3>*+*{margin-top:12px}
+/* Summary rows wrap instead of overflowing */
+#summary-items,#summary-items>div{width:100%;max-width:100%;min-width:0}
+#summary-items .flex,#order-form aside dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;width:100%;max-width:100%}
+#order-form aside dt,#order-form aside dd{min-width:0;overflow-wrap:break-word}
+#order-form aside dd{text-align:right;margin-left:auto}
+#btn-place{width:100%;max-width:100%;min-height:48px;white-space:normal}
+#place-error,#form-error{width:100%;max-width:100%;overflow-wrap:break-word;padding:14px}
+</style>
 <style>
 #sp-popup{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,.65);box-sizing:border-box;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));overflow:hidden}
 #sp-popup.open{display:flex}
