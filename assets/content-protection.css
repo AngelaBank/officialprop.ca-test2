@@ -1,0 +1,90 @@
+/* OfficialProp content protection deterrents.
+   Note: no website can truly block OS-level screenshots or a determined
+   visitor saving network-delivered files; this raises the bar for casual
+   copying/downloading while keeping forms and copy buttons usable. */
+
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Forms stay fully usable/selectable */
+input, textarea, select, [contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+img, video {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Exceptions requested by the owner: payment info stays copyable and the
+   Bitcoin payment QR code is the one downloadable photo. */
+[data-allow-copy] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+img[data-allow-download] {
+  -webkit-user-drag: auto;
+  user-drag: auto;
+  -webkit-touch-callout: default;
+}
+
+/* Subtle toast shown on blocked actions */
+#op-protect-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  z-index: 100000;
+  max-width: min(92vw, 420px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.92);
+  color: #fff;
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#op-protect-toast.op-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  #op-protect-toast { transition: none; }
+}
+
+/* Printing produces a blank page with a notice only */
+@media print {
+  body * { visibility: hidden !important; }
+  body::after {
+    visibility: visible;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #111;
+    content: "OfficialProp — content protected. Printing is disabled. / Contenu protégé. Impression désactivée.";
+  }
+}
+
+#success,#success-text,#success-summary,a[href*='t.me/']{user-select:text!important;-webkit-user-select:text!important}
