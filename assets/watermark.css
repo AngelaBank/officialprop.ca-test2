@@ -1,0 +1,15 @@
+/* OfficialProp watermark overlay (test): diagonal gold OFFICIALPROP.CA,
+   repeated, staggered, semi-transparent. Overlay only — image files untouched.
+   pointer-events:none so clicks/scrub/hover are never blocked. */
+.scrub-gallery{overflow:hidden}
+.scrub-gallery::after,.op-wm::after{
+  content:"";position:absolute;inset:0;z-index:10;pointer-events:none;
+  border-radius:inherit;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220' viewBox='0 0 360 220'%3E%3Cg transform='rotate(-18 180 110)' font-family='Arial,Helvetica,sans-serif' font-size='21' font-weight='700' letter-spacing='1.5' fill='rgba(255,214,140,0.42)' stroke='rgba(60,35,0,0.28)' stroke-width='0.6'%3E%3Ctext x='8' y='52'%3EOFFICIALPROP.CA%3C/text%3E%3Ctext x='188' y='162'%3EOFFICIALPROP.CA%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:360px 220px;background-position:center;
+}
+.op-wm{position:relative;display:block;overflow:hidden}
+.op-wm>img{display:block;width:100%}
+@media (max-width:640px){
+  .scrub-gallery::after,.op-wm::after{background-size:250px 155px}
+}

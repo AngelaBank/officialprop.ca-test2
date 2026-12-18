@@ -140,6 +140,18 @@
 
   var shieldHoldUntil = 0;
   var pointerOutside = false;
+  // Mobile/touch: hasFocus() is unreliable (often false while the page is
+  // perfectly visible), and URL-bar resizes / scroll gestures must never
+  // blur the site. On touch devices the shield reacts ONLY to the page
+  // actually being hidden (app switch / tab switch / pagehide).
+  function isTouchBlurMode() {
+    try {
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+    } catch (err) { /* ignore */ }
+    if ((window.innerWidth || 9999) <= 768) return true;
+    return ('ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0) &&
+      (window.innerWidth || 9999) <= 1024;
+  }
   function shieldOn(holdMs) {
     attachShield();
     if (holdMs) shieldHoldUntil = Math.max(shieldHoldUntil, Date.now() + holdMs);
@@ -150,19 +162,34 @@
     document.documentElement.classList.remove('op-blur-shield-on');
   }
   function shieldSync() {
+    if (isTouchBlurMode()) {
+      // Mobile: visibility only. Never blur for hasFocus() === false.
+      if (document.hidden || document.visibilityState === 'hidden') shieldOn();
+      else shieldOff(true);
+      return;
+    }
     var focused = !document.hasFocus || document.hasFocus();
     if (!focused || document.hidden || document.visibilityState === 'hidden') shieldOn();
     else shieldOff();
   }
-  window.addEventListener('blur', function () { shieldOn(); });
+  // Initial load must never start blurred on a visible page.
+  if (!document.hidden && document.visibilityState !== 'hidden') shieldOff(true);
+  window.addEventListener('blur', function () {
+    if (!isTouchBlurMode()) shieldOn();
+  });
   window.addEventListener('focus', shieldSync);
   document.addEventListener('visibilitychange', shieldSync);
   window.addEventListener('pagehide', function () { shieldOn(); });
   window.addEventListener('pageshow', shieldSync);
-  // Aggressive poll: some mobile overlays / floating apps never fire blur.
-  setInterval(shieldSync, 250);
+  // Desktop-only aggressive poll: some overlays never fire blur. Disabled
+  // on touch devices, where hasFocus() false-positives kept the site
+  // permanently blurred until tapped.
+  setInterval(function () {
+    if (!isTouchBlurMode()) shieldSync();
+  }, 250);
   // Pointer leaving the page toward another app / screenshot toolbar.
   function pointerLeft(e) {
+    if (isTouchBlurMode()) return;
     if (e && e.relatedTarget) return;
     pointerOutside = true;
     shieldOn();
@@ -185,6 +212,12 @@
   var lastVW = window.innerWidth || 0;
   var lastVH = window.innerHeight || 0;
   function viewportChanged() {
+    if (isTouchBlurMode()) {
+      // Mobile URL-bar show/hide and rotation must not blur the site.
+      lastVW = window.innerWidth || 0;
+      lastVH = window.innerHeight || 0;
+      return;
+    }
     var vv = window.visualViewport;
     var w = Math.round((vv && vv.width) || window.innerWidth || 0);
     var h = Math.round((vv && vv.height) || window.innerHeight || 0);
@@ -197,17 +230,17 @@
   if (window.visualViewport && window.visualViewport.addEventListener) {
     window.visualViewport.addEventListener('resize', viewportChanged);
   }
-  // Three-finger touch is a screenshot gesture on several phones.
-  document.addEventListener('touchstart', function (e) {
-    if (e.touches && e.touches.length >= 3) shieldOn(3000);
-  }, { capture: true, passive: true });
+  // No multi-touch trigger: 3-finger touches also occur during normal
+  // scrolling/zooming and made the mobile shield far too aggressive.
   // Recovery: first real interaction while focused clears holds/pointer-out.
   ['pointerdown', 'touchstart', 'keydown'].forEach(function (type) {
     document.addEventListener(type, function (e) {
-      if (type === 'touchstart' && e.touches && e.touches.length >= 3) return;
       var key = (e.key || '').toLowerCase();
       if (key === 'printscreen' || ((e.metaKey || e.ctrlKey) && e.shiftKey && key === 's')) return;
-      if (document.hasFocus && document.hasFocus() && !document.hidden) {
+      var canClear = isTouchBlurMode()
+        ? !document.hidden
+        : (document.hasFocus && document.hasFocus() && !document.hidden);
+      if (canClear) {
         pointerOutside = false;
         shieldHoldUntil = 0;
         shieldOff(true);
@@ -219,7 +252,8 @@
   document.addEventListener('keydown', function (e) {
     var key = (e.key || '').toLowerCase();
     var mod = e.ctrlKey || e.metaKey;
-    if (key === 'printscreen' || (mod && e.shiftKey && key === 's')) {
+    if (!isTouchBlurMode() &&
+        (key === 'printscreen' || (mod && e.shiftKey && key === 's'))) {
       shieldOn(3000);
     }
     var blocked =
