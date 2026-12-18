@@ -5,9 +5,10 @@ var T=fr?{badge:'Client vérifié',load:'Charger plus d’avis',all:'Tous',verif
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
 function card(r){var d=new Date(r.date).toLocaleDateString(fr?'fr-CA':'en-CA',{year:'numeric',month:'long',day:'numeric'});
-return '<article class="op-rev-card"><div class="op-rev-stars" aria-label="'+r.stars+'/5">'+stars(r.stars)+'</div>'+
+return '<article class="op-rev-card"><p class="op-rev-name">'+esc(r.name)+'</p>'+
+'<div class="op-rev-stars" aria-label="'+r.stars+'/5">'+stars(r.stars)+'</div>'+
 (r.title?'<div class="op-rev-title">'+esc(r.title)+'</div>':'')+'<p class="op-rev-text">'+esc(r.text)+'</p>'+
-'<p class="op-rev-meta"><strong>'+esc(r.name)+'</strong> · '+esc(r.pack)+' · '+d+'</p>'+
+'<p class="op-rev-meta">'+esc(r.pack)+' · '+d+'</p>'+
 (r.verified?'<span class="op-rev-badge">✓ '+T.badge+'</span>':'')+'</article>'}
 var feed=[];try{feed=buildDatabase()}catch(e){}
 var mine=[];try{mine=JSON.parse(localStorage.getItem('officialprop-my-reviews')||'[]')}catch(e){}
