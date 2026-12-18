@@ -88,3 +88,62 @@ img[data-allow-download] {
 }
 
 #success,#success-text,#success-summary,a[href*='t.me/']{user-select:text!important;-webkit-user-select:text!important}
+
+/* Blur shield: when the browser window loses focus, is hidden, or another
+   app/window comes over it, cover the page with a strong blur so an overlay
+   screenshot tool captures an unreadable screen. Removed instantly on
+   refocus. Pointer-events none so it can never trap interaction. */
+#op-blur-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 12, 20, 0.45);
+  -webkit-backdrop-filter: blur(24px) saturate(0.6);
+  backdrop-filter: blur(24px) saturate(0.6);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.08s linear, visibility 0.08s linear;
+}
+html.op-blur-shield-on #op-blur-shield {
+  opacity: 1;
+  visibility: visible;
+}
+#op-blur-shield .op-blur-card {
+  max-width: min(92vw, 380px);
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: rgba(17, 24, 39, 0.88);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  font-family: inherit;
+}
+#op-blur-shield .op-blur-lock {
+  display: block;
+  margin: 0 auto 12px;
+  color: #f97316;
+}
+#op-blur-shield .op-blur-brand {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+#op-blur-shield .op-blur-msg {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+}
+@media (prefers-reduced-motion: reduce) {
+  #op-blur-shield { transition: none; }
+}
+@media print {
+  #op-blur-shield { display: none !important; }
+}
