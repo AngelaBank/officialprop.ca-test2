@@ -138,26 +138,80 @@
   attachShield();
   if (!shieldEl.parentNode) document.addEventListener('DOMContentLoaded', attachShield);
 
-  function shieldOn() {
+  var shieldHoldUntil = 0;
+  var pointerOutside = false;
+  function shieldOn(holdMs) {
     attachShield();
+    if (holdMs) shieldHoldUntil = Math.max(shieldHoldUntil, Date.now() + holdMs);
     document.documentElement.classList.add('op-blur-shield-on');
   }
-  function shieldOff() {
+  function shieldOff(force) {
+    if (!force && (pointerOutside || Date.now() < shieldHoldUntil)) return;
     document.documentElement.classList.remove('op-blur-shield-on');
   }
-  window.addEventListener('blur', shieldOn);
-  window.addEventListener('focus', shieldOff);
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden || document.visibilityState === 'hidden') shieldOn();
+  function shieldSync() {
+    var focused = !document.hasFocus || document.hasFocus();
+    if (!focused || document.hidden || document.visibilityState === 'hidden') shieldOn();
     else shieldOff();
+  }
+  window.addEventListener('blur', function () { shieldOn(); });
+  window.addEventListener('focus', shieldSync);
+  document.addEventListener('visibilitychange', shieldSync);
+  window.addEventListener('pagehide', function () { shieldOn(); });
+  window.addEventListener('pageshow', shieldSync);
+  // Aggressive poll: some mobile overlays / floating apps never fire blur.
+  setInterval(shieldSync, 250);
+  // Pointer leaving the page toward another app / screenshot toolbar.
+  function pointerLeft(e) {
+    if (e && e.relatedTarget) return;
+    pointerOutside = true;
+    shieldOn();
+  }
+  document.documentElement.addEventListener('mouseleave', pointerLeft);
+  document.documentElement.addEventListener('pointerleave', pointerLeft);
+  document.addEventListener('mouseout', function (e) {
+    if (!e.relatedTarget && (!e.toElement)) pointerLeft(e);
   });
-  window.addEventListener('pagehide', shieldOn);
-  window.addEventListener('pageshow', shieldOff);
-  // Recovery: if a focus event was missed (some mobile browsers), the first
-  // real interaction while the document has focus clears the shield.
+  document.documentElement.addEventListener('mouseenter', function () {
+    pointerOutside = false;
+    shieldSync();
+  });
+  document.documentElement.addEventListener('pointerenter', function () {
+    pointerOutside = false;
+    shieldSync();
+  });
+  // Overlay / split-screen changes viewport. Ignore small mobile URL-bar
+  // height changes; react to width changes or large height changes.
+  var lastVW = window.innerWidth || 0;
+  var lastVH = window.innerHeight || 0;
+  function viewportChanged() {
+    var vv = window.visualViewport;
+    var w = Math.round((vv && vv.width) || window.innerWidth || 0);
+    var h = Math.round((vv && vv.height) || window.innerHeight || 0);
+    var dw = Math.abs(w - lastVW);
+    var dh = Math.abs(h - lastVH);
+    lastVW = w; lastVH = h;
+    if (dw > 2 || dh > 120) shieldOn(1800);
+  }
+  window.addEventListener('resize', viewportChanged);
+  if (window.visualViewport && window.visualViewport.addEventListener) {
+    window.visualViewport.addEventListener('resize', viewportChanged);
+  }
+  // Three-finger touch is a screenshot gesture on several phones.
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches.length >= 3) shieldOn(3000);
+  }, { capture: true, passive: true });
+  // Recovery: first real interaction while focused clears holds/pointer-out.
   ['pointerdown', 'touchstart', 'keydown'].forEach(function (type) {
-    document.addEventListener(type, function () {
-      if (document.hasFocus && document.hasFocus() && !document.hidden) shieldOff();
+    document.addEventListener(type, function (e) {
+      if (type === 'touchstart' && e.touches && e.touches.length >= 3) return;
+      var key = (e.key || '').toLowerCase();
+      if (key === 'printscreen' || ((e.metaKey || e.ctrlKey) && e.shiftKey && key === 's')) return;
+      if (document.hasFocus && document.hasFocus() && !document.hidden) {
+        pointerOutside = false;
+        shieldHoldUntil = 0;
+        shieldOff(true);
+      }
     }, true);
   });
 
@@ -165,6 +219,9 @@
   document.addEventListener('keydown', function (e) {
     var key = (e.key || '').toLowerCase();
     var mod = e.ctrlKey || e.metaKey;
+    if (key === 'printscreen' || (mod && e.shiftKey && key === 's')) {
+      shieldOn(3000);
+    }
     var blocked =
       key === 'f12' ||
       (mod && (key === 's' || key === 'p' || key === 'u')) ||
