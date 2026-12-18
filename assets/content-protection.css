@@ -147,3 +147,10 @@ html.op-blur-shield-on #op-blur-shield {
 @media print {
   #op-blur-shield { display: none !important; }
 }
+
+/* Stronger shield: also blur page content itself (fallback where
+   backdrop-filter is weak), instant on/off with no fade delay. */
+#op-blur-shield { transition: none; background: rgba(10, 12, 20, 0.62); }
+html.op-blur-shield-on body > *:not(#op-blur-shield):not(#op-protect-toast) {
+  filter: blur(28px) saturate(0.5) !important;
+}
